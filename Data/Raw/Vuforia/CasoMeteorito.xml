@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<QCARConfig>
+  <Tracking>
+    <ImageTarget name="ficha_s01_rios" size="0.297000 0.209979" />
+    <ImageTarget name="ficha_s02_bruno" size="0.297000 0.209979" />
+    <ImageTarget name="ficha_s03_leo" size="0.297000 0.209979" />
+  </Tracking>
+</QCARConfig>

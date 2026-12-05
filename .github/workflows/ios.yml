@@ -1,0 +1,38 @@
+name: Compilar iOS
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Descomprimir libiPhone-lib
+        run: |
+          cd Libraries
+          zip -s 0 libiPhone-lib.zip --out libiPhone-lib-completo.zip
+          unzip -o libiPhone-lib-completo.zip
+          rm libiPhone-lib.z01 libiPhone-lib.zip libiPhone-lib-completo.zip
+
+      - name: Descomprimir VuforiaEngine
+        run: |
+          cd Frameworks/com.ptc.vuforia.engine/Vuforia/Plugins/iOS/VuforiaEngine.framework
+          zip -s 0 VuforiaEngine.zip --out VuforiaEngine-completo.zip
+          unzip -o VuforiaEngine-completo.zip
+          rm -f VuforiaEngine.z01 VuforiaEngine.zip VuforiaEngine-completo.zip ziBMkimT
+
+      - name: Compilar sin firmar
+        run: |
+          xcodebuild -project Unity-iPhone.xcodeproj -scheme Unity-iPhone \
+            -configuration Release -sdk iphoneos -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=""
+
+      - name: Crear el IPA
+        run: |
+          mkdir Payload
+          cp -r build/Build/Products/Release-iphoneos/*.app Payload/
+          zip -r juego.ipa Payload
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: juego-ipa
+          path: juego.ipa

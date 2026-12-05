@@ -1,0 +1,4 @@
+# Archivos de mas de 100 MB: se suben comprimidos en partes (.z01 + .zip)
+Frameworks/com.ptc.vuforia.engine/Vuforia/Plugins/iOS/VuforiaEngine.framework/VuforiaEngine
+Frameworks/com.ptc.vuforia.engine/Vuforia/Plugins/iOS/VuforiaEngine.framework/ziBMkimT
+Libraries/libiPhone-lib.a
