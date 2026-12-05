@@ -20,6 +20,9 @@ jobs:
           unzip -o VuforiaEngine-completo.zip
           rm -f VuforiaEngine.z01 VuforiaEngine.zip VuforiaEngine-completo.zip ziBMkimT
 
+      - name: Quitar -mno-thumb
+        run: sed -i '' 's/-mno-thumb//g' Unity-iPhone.xcodeproj/project.pbxproj
+
       - name: Compilar sin firmar
         run: |
           xcodebuild -project Unity-iPhone.xcodeproj -scheme Unity-iPhone \
