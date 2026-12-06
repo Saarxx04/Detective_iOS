@@ -17,6 +17,9 @@ jobs:
           done
           xcodebuild -version
 
+      - name: Descargar plataforma iOS
+        run: xcodebuild -downloadPlatform iOS
+
       - name: Descomprimir libiPhone-lib
         run: |
           cd Libraries
