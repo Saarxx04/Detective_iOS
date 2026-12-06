@@ -2,9 +2,20 @@ name: Compilar iOS
 on: workflow_dispatch
 jobs:
   build:
-    runs-on: macos-latest
+    runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
+
+      - name: Elegir Xcode antiguo
+        run: |
+          ls /Applications | grep Xcode
+          for v in 16.2 16.1 16.0 16.3 16.4; do
+            if [ -d "/Applications/Xcode_$v.app" ]; then
+              sudo xcode-select -s "/Applications/Xcode_$v.app"
+              break
+            fi
+          done
+          xcodebuild -version
 
       - name: Descomprimir libiPhone-lib
         run: |
